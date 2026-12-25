@@ -194,3 +194,35 @@ The adapter follows the upstream
 [llama.cpp server documentation](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md),
 [CLI documentation](https://github.com/ggml-org/llama.cpp/blob/master/tools/cli/README.md),
 and [GGML CMake options](https://github.com/ggml-org/llama.cpp/blob/master/ggml/CMakeLists.txt).
+
+## Quick Chrome and AVX-only setup
+
+In Chrome, open `chrome://extensions`, enable Developer mode, choose **Load
+unpacked**, and select this repository's `extension/` directory. Copy the
+extension's exact ID and register it with the native host:
+
+```bash
+python3 deploy/install_native_host.py \
+  --extension-id EXACT_32_CHARACTER_ID \
+  --host-path "$PWD/native_host/host.py"
+```
+
+Use `--replace` (or `--force`) only when intentionally replacing the existing
+native host manifest.
+
+For the AVX-only i5-3427U, build `llama.cpp` without AVX2/FMA:
+
+```bash
+cmake -B build \
+  -DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=OFF -DGGML_FMA=OFF
+cmake --build build --config Release
+```
+
+With a local server running on `127.0.0.1:8080` and an existing GGUF model,
+make one explicitly approved local check:
+
+```bash
+PYTHONPATH=src python3 -m personal_agent slm \
+  "local SLM smoke check" --enable-local \
+  --server-url http://127.0.0.1:8080 --approved
+```

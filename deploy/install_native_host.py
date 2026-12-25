@@ -41,12 +41,19 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=Path.home() / ".config/google-chrome/NativeMessagingHosts",
     )
+    parser.add_argument(
+        "--force",
+        "--replace",
+        dest="replace",
+        action="store_true",
+        help="Atomically replace an existing native host manifest",
+    )
     args = parser.parse_args(argv)
 
     try:
         manifest = render_manifest(args.host_path.expanduser().resolve(), args.extension_id)
         destination = args.manifest_dir.expanduser() / "com.pda.agent.json"
-        if destination.exists() or destination.is_symlink():
+        if (destination.exists() or destination.is_symlink()) and not args.replace:
             raise FileExistsError(
                 f"{destination} already exists; move it yourself before installing a replacement"
             )
@@ -63,7 +70,10 @@ def main(argv: list[str] | None = None) -> int:
             handle.write(json.dumps(manifest, indent=2) + "\n")
         os.chmod(temporary, 0o600)
         try:
-            os.link(temporary, destination)
+            if args.replace:
+                os.replace(temporary, destination)
+            else:
+                os.link(temporary, destination)
         finally:
             temporary.unlink(missing_ok=True)
         print(f"Installed native host manifest: {destination}")

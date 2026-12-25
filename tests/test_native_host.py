@@ -1,6 +1,5 @@
 import io
 import json
-import os
 import socket
 import struct
 import subprocess
@@ -142,6 +141,23 @@ class NativeHostTest(unittest.TestCase):
             repeated = subprocess.run(command, capture_output=True, text=True)
             self.assertEqual(repeated.returncode, 1)
             self.assertEqual(manifest_path.read_text(encoding="utf-8"), original)
+            self.assertEqual(list(manifest_dir.glob(".*.tmp")), [])
+
+            replacement_command = list(command)
+            extension_id_index = replacement_command.index("--extension-id") + 1
+            replacement_command[extension_id_index] = "c" * 32
+            replacement = subprocess.run(
+                [*replacement_command, "--replace"],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(replacement.returncode, 0, replacement.stderr)
+            replaced = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                replaced["allowed_origins"],
+                [f"chrome-extension://{'c' * 32}/"],
+            )
+            self.assertNotEqual(manifest_path.read_text(encoding="utf-8"), original)
             self.assertEqual(list(manifest_dir.glob(".*.tmp")), [])
         finally:
             for item in manifest_dir.iterdir():

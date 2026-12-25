@@ -187,5 +187,5 @@ echo "Installed into $APP_DIR"
 echo "Launcher: $DESKTOP_DIR/personal-agent-os.desktop"
 echo "Command: $BIN_DIR/personal-agent-os"
 
-"$BIN_DIR/personal-agent-os" doctor
+"$BIN_DIR/personal-agent-os" --doctor
 exec "$BIN_DIR/personal-agent-os" ui
