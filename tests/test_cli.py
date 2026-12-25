@@ -89,6 +89,14 @@ class CliTest(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertIn("[mock summary", output.getvalue())
 
+    def test_slm_cli_defaults_to_disabled_mock_fallback(self) -> None:
+        output = io.StringIO()
+        with redirect_stdout(output):
+            status = cli.main(["slm", "[public] offline note"])
+
+        self.assertEqual(status, 0)
+        self.assertIn("local SLM is disabled", output.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    >
+    <title>Personal Agent OS</title>
+    <link rel="stylesheet" href="panel.css">
+    <script src="panel.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Personal Agent OS</h1>
+
+      <label for="profile">Active profile</label>
+      <select id="profile">
+        <option value="personal">Personal</option>
+        <option value="tiaash">Tiaash / work</option>
+      </select>
+      <p id="active-profile" role="status" aria-live="polite">
+        Active profile: personal
+      </p>
+
+      <label for="text">Text you choose to share</label>
+      <textarea id="text" rows="8" placeholder="Type or paste text here"></textarea>
+
+      <button id="capture" type="button">Capture to local workspace</button>
+      <button id="prepare-handoff" type="button">Prepare handoff preview</button>
+
+      <label for="preview">Handoff preview (not submitted)</label>
+      <textarea id="preview" rows="6" readonly></textarea>
+      <button id="copy-preview" type="button" disabled>Copy preview</button>
+
+      <p id="status" role="status" aria-live="polite">
+        Nothing is sent until you choose an action.
+      </p>
+    </main>
+  </body>
+</html>

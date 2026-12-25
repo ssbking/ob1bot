@@ -12,6 +12,7 @@ cat <<EOF
 This will remove the application files:
   $APP_DIR
   $BIN_DIR/personal-agent-os
+  $BIN_DIR/pda-agentd
   $DESKTOP_DIR/personal-agent-os.desktop
 
 It will not remove $HOME_DIR/WorkGraph or any existing workspace.
@@ -33,6 +34,9 @@ if [[ -d "$APP_DIR" ]]; then
 fi
 if [[ -f "$BIN_DIR/personal-agent-os" ]]; then
     rm -f "$BIN_DIR/personal-agent-os"
+fi
+if [[ -f "$BIN_DIR/pda-agentd" ]]; then
+    rm -f "$BIN_DIR/pda-agentd"
 fi
 if [[ -f "$DESKTOP_DIR/personal-agent-os.desktop" ]]; then
     rm -f "$DESKTOP_DIR/personal-agent-os.desktop"

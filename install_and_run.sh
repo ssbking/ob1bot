@@ -141,10 +141,14 @@ fi
 
 mkdir -p "$APP_DIR" "$CONFIG_DIR" "$STATE_DIR" "$BIN_DIR" "$DESKTOP_DIR"
 mkdir -p "$APP_DIR/src" "$APP_DIR/config" "$APP_DIR/scripts" "$APP_DIR/tests"
+mkdir -p "$APP_DIR/extension" "$APP_DIR/native_host" "$APP_DIR/deploy"
 
 cp -a "$SOURCE_DIR/src/." "$APP_DIR/src/"
 cp -a "$SOURCE_DIR/config/." "$APP_DIR/config/"
 cp -a "$SOURCE_DIR/scripts/." "$APP_DIR/scripts/"
+cp -a "$SOURCE_DIR/extension/." "$APP_DIR/extension/"
+cp -a "$SOURCE_DIR/native_host/." "$APP_DIR/native_host/"
+cp -a "$SOURCE_DIR/deploy/." "$APP_DIR/deploy/"
 cp -a "$SOURCE_DIR/pyproject.toml" "$APP_DIR/pyproject.toml"
 cp -a "$SOURCE_DIR/README.md" "$APP_DIR/README.md"
 cp -a "$SOURCE_DIR/LICENSE" "$APP_DIR/LICENSE"
@@ -156,6 +160,14 @@ export PYTHONPATH="$APP_DIR/src"
 exec "$PYTHON" -m personal_agent "\$@"
 EOF
 chmod 0755 "$BIN_DIR/personal-agent-os"
+
+cat > "$BIN_DIR/pda-agentd" <<EOF
+#!/usr/bin/env bash
+set -e
+export PYTHONPATH="$APP_DIR/src"
+exec "$PYTHON" -m personal_agent.ipc.server "\$@"
+EOF
+chmod 0755 "$BIN_DIR/pda-agentd"
 
 cat > "$DESKTOP_DIR/personal-agent-os.desktop" <<EOF
 [Desktop Entry]

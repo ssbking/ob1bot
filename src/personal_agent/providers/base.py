@@ -7,6 +7,7 @@ class ProviderRequest:
     capability: str
     text: str
     profile: str
+    approved: bool = False
 
 
 @dataclass(frozen=True)

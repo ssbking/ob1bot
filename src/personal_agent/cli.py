@@ -81,6 +81,22 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Explicitly approve outbound preview in the mock boundary",
     )
+
+    slm_parser = subparsers.add_parser(
+        "slm",
+        help="Use the optional local llama.cpp adapter",
+    )
+    slm_parser.add_argument("text", help="Text to process locally")
+    slm_parser.add_argument("--profile", default="personal", choices=SAMPLE_PROFILES)
+    slm_parser.add_argument(
+        "--enable-local",
+        action="store_true",
+        help="Opt in to a configured local model for this invocation",
+    )
+    slm_parser.add_argument("--server-url")
+    slm_parser.add_argument("--llama-cli")
+    slm_parser.add_argument("--model")
+    slm_parser.add_argument("--approved", action="store_true")
     return parser
 
 
@@ -203,6 +219,27 @@ def main(argv: list[str] | None = None) -> int:
                     args.text,
                     args.profile,
                     args.approve,
+                )
+                print(response.text)
+                return 0
+
+            if args.command == "slm":
+                from .providers.base import ProviderRequest
+                from .providers.slm_adapter import SlmAdapter
+
+                adapter = SlmAdapter(
+                    enabled=args.enable_local,
+                    server_url=args.server_url,
+                    cli_path=args.llama_cli,
+                    model_path=args.model,
+                )
+                response = adapter.execute(
+                    ProviderRequest(
+                        capability="summarize",
+                        text=args.text,
+                        profile=args.profile,
+                        approved=args.approved,
+                    )
                 )
                 print(response.text)
                 return 0

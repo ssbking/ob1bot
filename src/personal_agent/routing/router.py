@@ -1,4 +1,4 @@
-from .policy import ApprovalRequiredError, require_preview
+from .policy import ApprovalRequiredError, classify_privacy, require_preview
 from .registry import CapabilityRegistry
 from ..providers.base import Provider, ProviderRequest, ProviderResponse
 
@@ -31,12 +31,20 @@ class CapabilityRouter:
                 f"Provider {record.provider} is disabled; no content was sent."
             )
 
-        require_preview(text, approved)
+        if getattr(self.provider, "local_only", False):
+            classification = classify_privacy(text)
+            if classification.privacy_class != "public" and not approved:
+                raise ApprovalRequiredError(
+                    "Local model processing requires explicit approval."
+                )
+        else:
+            require_preview(text, approved)
         response = self.provider.execute(
             ProviderRequest(
                 capability=capability,
                 text=text,
                 profile=profile,
+                approved=approved,
             )
         )
         if not response.success:

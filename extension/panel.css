@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+}
+
+main {
+  display: grid;
+  gap: 10px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+select,
+textarea,
+button {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+  padding: 8px;
+}
+
+button {
+  min-height: 38px;
+  cursor: pointer;
+}
+
+#active-profile {
+  margin: 0;
+  font-weight: 600;
+}
+
+#status {
+  overflow-wrap: anywhere;
+}

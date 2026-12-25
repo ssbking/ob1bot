@@ -7,3 +7,4 @@ license = { text = "Apache-2.0" }
 
 [project.scripts]
 personal-agent = "personal_agent.cli:main"
+pda-agentd = "personal_agent.ipc.server:main"

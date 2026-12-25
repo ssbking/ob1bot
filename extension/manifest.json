@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Personal Agent OS",
+  "version": "0.1.0",
+  "description": "Capture selected user-entered text into a local profile.",
+  "permissions": [
+    "sidePanel",
+    "nativeMessaging",
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "Open Personal Agent OS"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'"
+  }
+}
