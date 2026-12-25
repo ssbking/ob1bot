@@ -1,0 +1,8 @@
+[application]
+name = "Personal Agent OS"
+default_profile = "personal"
+workspace_root = "~/WorkGraph"
+
+[privacy]
+network_provider_enabled = false
+cross_profile_search = false

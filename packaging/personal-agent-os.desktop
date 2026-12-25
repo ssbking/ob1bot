@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Personal Agent OS
+Comment=Local-first personal knowledge workspace
+Exec=personal-agent-os ui
+Terminal=false
+Categories=Utility;

@@ -1,0 +1,9 @@
+[project]
+name = "personal-agent-os"
+version = "0.1.0"
+description = "Local-first personal knowledge workspace"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+
+[project.scripts]
+personal-agent = "personal_agent.cli:main"
